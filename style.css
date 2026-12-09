@@ -153,3 +153,7 @@ svg.i{width:22px;height:22px;fill:currentColor}
   .foot-grid{grid-template-columns:1fr}
   .social-cards a{min-width:100%}
 }
+.facts{list-style:none;margin:28px 0 8px;padding:0;display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.facts li{border-left:3px solid var(--wine);padding:4px 0 4px 16px}
+.facts strong{display:block;font-family:Georgia,serif;font-size:2.2rem;color:var(--wine);line-height:1.1}
+.facts span{color:var(--muted);font-size:.9rem}

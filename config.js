@@ -46,12 +46,12 @@ window.SITE = {
     {
       title: "Business Name Registration",
       desc: "Register your business name with the Corporate Affairs Commission (CAC) and give your venture a formal legal identity.",
-      image: ""
+      image: "cac-section.png"
     },
     {
       title: "Limited Company Registration",
       desc: "Incorporate your company with guidance on the documentation and details needed for a smooth registration process.",
-      image: ""
+      image: "limited-company-v2.jpg"
     },
     {
       title: "NGO Registration",

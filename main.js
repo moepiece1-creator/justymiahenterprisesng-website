@@ -50,13 +50,52 @@
      Shows every picture in config.js, then a placeholder for each
      service that has no picture yet. */
   var gal = S.gallery.map(function (g) {
-    return '<figure class="gal-item reveal" style="margin:0"><div class="card-img has-img"><img src="' + esc(g.image) + '" alt="' + esc(g.alt || g.caption || g.service) + '" loading="lazy"></div><div class="card-body"><span class="gal-label">' + esc(g.service) + "</span><p>" + esc(g.caption || "") + "</p></div></figure>";
+    return '<figure class="gal-item reveal" style="margin:0"><div class="card-img has-img"><button type="button" class="zoom-btn" aria-label="Enlarge graphic: ' + esc(g.service) + '"><img src="' + esc(g.image) + '" alt="' + esc(g.alt || g.caption || g.service) + '" loading="lazy"><span class="zoom-hint" aria-hidden="true">Tap to enlarge</span></button></div><div class="card-body"><span class="gal-label">' + esc(g.service) + "</span><p>" + esc(g.caption || "") + "</p></div></figure>";
   }).join("") + S.services.filter(function (s) {
     return !S.gallery.some(function (g) { return g.service === s.title; });
   }).map(function (s) {
     return '<div class="gal-item placeholder reveal"><div class="card-img">Photo placeholder</div><div class="card-body"><span class="gal-label">' + esc(s.title) + "</span><p>Photos of this service will appear here.</p></div></div>";
   }).join("");
   $("#gallery-grid").innerHTML = gal;
+
+  /* tap to enlarge (Our Work graphics) */
+  var lb = document.createElement("div");
+  lb.className = "lightbox";
+  lb.hidden = true;
+  lb.setAttribute("role", "dialog");
+  lb.setAttribute("aria-modal", "true");
+  lb.setAttribute("aria-label", "Enlarged graphic");
+  lb.innerHTML = '<button type="button" class="lb-close" aria-label="Close enlarged graphic">&times;</button><div class="lb-scroll"><img alt=""></div><p class="lb-note">Tap the picture to zoom in or out</p>';
+  document.body.appendChild(lb);
+  var lbImg = lb.querySelector("img"), lbClose = lb.querySelector(".lb-close"), lbScroll = lb.querySelector(".lb-scroll"), lbFrom = null;
+  function openLb(btn) {
+    var src = btn.querySelector("img");
+    lbFrom = btn;
+    lbImg.src = src.getAttribute("src");
+    lbImg.alt = src.getAttribute("alt") || "";
+    lbImg.classList.remove("zoomed");
+    lbScroll.scrollTop = 0; lbScroll.scrollLeft = 0;
+    lb.hidden = false;
+    document.body.style.overflow = "hidden";
+    lbClose.focus();
+  }
+  function closeLb() {
+    lb.hidden = true;
+    document.body.style.overflow = "";
+    if (lbFrom) { lbFrom.focus(); lbFrom = null; }
+  }
+  $("#gallery-grid").addEventListener("click", function (e) {
+    var b = e.target.closest ? e.target.closest(".zoom-btn") : null;
+    if (b) openLb(b);
+  });
+  lbImg.addEventListener("click", function () { lbImg.classList.toggle("zoomed"); });
+  lbClose.addEventListener("click", closeLb);
+  lbScroll.addEventListener("click", function (e) { if (e.target === lbScroll) closeLb(); });
+  document.addEventListener("keydown", function (e) {
+    if (lb.hidden) return;
+    if (e.key === "Escape") closeLb();
+    if (e.key === "Tab") { e.preventDefault(); lbClose.focus(); }
+  });
 
   /* testimonials */
   $("#testimonials-grid").innerHTML = S.testimonials.length ? S.testimonials.map(function (t) {

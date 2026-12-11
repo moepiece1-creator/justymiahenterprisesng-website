@@ -46,11 +46,15 @@
   }).join("");
   $("#footer-services").innerHTML = S.services.map(function (s) { return "<li>" + esc(s.title) + "</li>"; }).join("");
 
-  /* gallery (Our Work - the only place for pictures) */
-  var gal = S.gallery.length ? S.gallery.map(function (g) {
+  /* gallery (Our Work - the only place for pictures).
+     Shows every picture in config.js, then a placeholder for each
+     service that has no picture yet. */
+  var gal = S.gallery.map(function (g) {
     return '<figure class="gal-item reveal" style="margin:0"><div class="card-img has-img"><img src="' + esc(g.image) + '" alt="' + esc(g.alt || g.caption || g.service) + '" loading="lazy"></div><div class="card-body"><span class="gal-label">' + esc(g.service) + "</span><p>" + esc(g.caption || "") + "</p></div></figure>";
-  }).join("") : [1, 2, 3].map(function () {
-    return '<div class="gal-item placeholder reveal"><div class="card-img">Photo placeholder</div><div class="card-body"><span class="gal-label">Service name</span><p>Photos of our work will appear here.</p></div></div>';
+  }).join("") + S.services.filter(function (s) {
+    return !S.gallery.some(function (g) { return g.service === s.title; });
+  }).map(function (s) {
+    return '<div class="gal-item placeholder reveal"><div class="card-img">Photo placeholder</div><div class="card-body"><span class="gal-label">' + esc(s.title) + "</span><p>Photos of this service will appear here.</p></div></div>";
   }).join("");
   $("#gallery-grid").innerHTML = gal;
 

@@ -79,7 +79,8 @@ window.SITE = {
   gallery: [
     { image: "cac-section.png", service: "Business Name Registration", caption: "CAC registration handled for you.", alt: "Justymiah CAC registration graphic" },
     { image: "limited-company-v2.jpg", service: "Limited Company Registration", caption: "Make your business official.", alt: "Justymiah limited company registration graphic" },
-    { image: "annual-returns.jpg", service: "Annual Returns Filing", caption: "File your annual returns with CAC. Pay after service.", alt: "File your annual returns with CAC graphic" }
+    { image: "annual-returns.jpg", service: "Annual Returns Filing", caption: "File your annual returns with CAC. Pay after service.", alt: "File your annual returns with CAC graphic" },
+    { image: "scuml-registration.jpg", service: "SCUML Processing and Registration", caption: "Is your business on the official list of Designated Non-Financial Businesses and Professions?", alt: "SCUML processing and registration graphic showing the Official Gazette list" }
   ],
 
   /* ---------------- TESTIMONIALS ----------------

@@ -40,51 +40,45 @@ window.SITE = {
   ],
 
   /* ---------------- SERVICES ----------------
-     `image` is optional: upload a real photo to this folder and
-     enter its path. If empty, a neutral placeholder is shown.        */
+     Text only. Pictures and graphics go in the GALLERY (Our Work).   */
   services: [
     {
       title: "Business Name Registration",
-      desc: "Register your business name with the Corporate Affairs Commission (CAC) and give your venture a formal legal identity.",
-      image: "cac-section.png"
+      desc: "Register your business name with the Corporate Affairs Commission (CAC) and give your venture a formal legal identity."
     },
     {
       title: "Limited Company Registration",
-      desc: "Incorporate your company with guidance on the documentation and details needed for a smooth registration process.",
-      image: "limited-company-v2.jpg"
+      desc: "Incorporate your company with guidance on the documentation and details needed for a smooth registration process."
     },
     {
       title: "NGO Registration",
-      desc: "Support for organisations and foundations seeking incorporation as non-governmental or incorporated trustees.",
-      image: ""
+      desc: "Support for organisations and foundations seeking incorporation as non-governmental or incorporated trustees."
     },
     {
       title: "Annual Returns Filing",
-      desc: "Stay in good standing with CAC by keeping your business or company's annual filings up to date.",
-      image: ""
+      desc: "Stay in good standing with CAC by keeping your business or company's annual filings up to date."
     },
     {
       title: "SCUML Processing and Registration",
-      desc: "Assistance with SCUML registration for businesses and establishments that are required to register.",
-      image: ""
+      desc: "Assistance with SCUML registration for businesses and establishments that are required to register."
     },
     {
       title: "Trademark",
-      desc: "Help protecting your brand name and logo through trademark registration.",
-      image: ""
+      desc: "Help protecting your brand name and logo through trademark registration."
     },
     {
       title: "Landing Pages",
-      desc: "Professional, mobile-friendly landing pages that present your business online and turn visitors into enquiries.",
-      image: ""
+      desc: "Professional, mobile-friendly landing pages that present your business online and turn visitors into enquiries."
     }
   ],
 
   /* ---------------- GALLERY ----------------
-     Add real photos only. Each item: image path, caption, service label.
-     Leave the list empty to show organised placeholders per service.   */
+     Our Work is the ONLY place for pictures and graphics.
+     Each item: image path, service label, short caption, alt text.
+     Leave the list empty to show 3 placeholders.                       */
   gallery: [
-    // { image: "photo-1.jpg", caption: "Short caption", service: "Business Name Registration", alt: "Describe the photo" }
+    { image: "cac-section.png", service: "Business Name Registration", caption: "CAC registration handled for you.", alt: "Justymiah CAC registration graphic" },
+    { image: "limited-company-v2.jpg", service: "Limited Company Registration", caption: "Make your business official.", alt: "Justymiah limited company registration graphic" }
   ],
 
   /* ---------------- TESTIMONIALS ----------------

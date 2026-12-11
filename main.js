@@ -39,19 +39,18 @@
     return '<li><a href="' + esc(s.href) + '" target="_blank" rel="noopener noreferrer" aria-label="' + esc(s.name) + '" title="' + esc(s.name) + '">' + icon(s.icon) + "</a></li>";
   }).join("");
 
-  /* services */
+  /* services (text list only - pictures belong in Our Work) */
   $("#services-grid").innerHTML = S.services.map(function (s) {
-    var img = s.image ? '<img src="' + esc(s.image) + '" alt="' + esc(s.title) + '" loading="lazy">' : "Photo placeholder<br>(add in config.js)";
     var msg = "Hello Justymiah Enterprises, I am interested in your " + s.title + " service. Please provide more information.";
-    return '<article class="card reveal"><div class="card-img' + (s.image ? ' has-img' : '') + '">' + img + '</div><div class="card-body"><h3>' + esc(s.title) + "</h3><p>" + esc(s.desc) + '</p><a class="btn btn-wa" target="_blank" rel="noopener" href="' + wa(msg) + '">Enquire on WhatsApp</a></div></article>';
+    return '<article class="card reveal"><div class="card-body"><h3>' + esc(s.title) + "</h3><p>" + esc(s.desc) + '</p><a class="btn btn-wa" target="_blank" rel="noopener" href="' + wa(msg) + '">Enquire on WhatsApp</a></div></article>';
   }).join("");
   $("#footer-services").innerHTML = S.services.map(function (s) { return "<li>" + esc(s.title) + "</li>"; }).join("");
 
-  /* gallery */
+  /* gallery (Our Work - the only place for pictures) */
   var gal = S.gallery.length ? S.gallery.map(function (g) {
-    return '<figure class="gal-item reveal" style="margin:0"><div class="card-img"><img src="' + esc(g.image) + '" alt="' + esc(g.alt || g.caption) + '" loading="lazy"></div><div class="card-body"><span class="gal-label">' + esc(g.service) + "</span><p>" + esc(g.caption) + "</p></div></figure>";
-  }).join("") : S.services.map(function (s) {
-    return '<div class="gal-item placeholder reveal"><div class="card-img">Photo placeholder</div><div class="card-body"><span class="gal-label">' + esc(s.title) + "</span><p>Photos of this service will appear here.</p></div></div>";
+    return '<figure class="gal-item reveal" style="margin:0"><div class="card-img has-img"><img src="' + esc(g.image) + '" alt="' + esc(g.alt || g.caption || g.service) + '" loading="lazy"></div><div class="card-body"><span class="gal-label">' + esc(g.service) + "</span><p>" + esc(g.caption || "") + "</p></div></figure>";
+  }).join("") : [1, 2, 3].map(function () {
+    return '<div class="gal-item placeholder reveal"><div class="card-img">Photo placeholder</div><div class="card-body"><span class="gal-label">Service name</span><p>Photos of our work will appear here.</p></div></div>';
   }).join("");
   $("#gallery-grid").innerHTML = gal;
 

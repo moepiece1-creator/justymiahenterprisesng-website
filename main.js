@@ -58,21 +58,23 @@
   }).join("");
   $("#gallery-grid").innerHTML = gal;
 
-  /* videos (inside Our Work) */
+  /* videos (inside Our Work) - thumbnail gallery, plays in a pop-up */
   var vids = (S.videos || []).map(function (v) {
     var cap = '<div class="card-body">' + (v.service ? '<span class="gal-label">' + esc(v.service) + "</span>" : "") + "<p>" + esc(v.title || "") + "</p></div>";
+    var ttl = esc(v.title || "Video");
     if (v.file) {
-      return '<figure class="gal-item vid reveal" style="margin:0"><video controls playsinline preload="metadata"' + (v.poster ? ' poster="' + esc(v.poster) + '"' : "") + ' aria-label="' + esc(v.title || "Video") + '"><source src="' + esc(v.file) + '" type="video/mp4">Your browser cannot play this video.</video>' + cap + "</figure>";
+      var th = v.poster ? '<img src="' + esc(v.poster) + '" alt="" loading="lazy">' : '<video src="' + esc(v.file) + '#t=0.5" preload="metadata" muted playsinline tabindex="-1" aria-hidden="true"></video>';
+      return '<figure class="gal-item vid reveal" style="margin:0"><button type="button" class="vid-thumb" data-kind="file" data-src="' + esc(v.file) + '" data-title="' + ttl + '" aria-label="Play video: ' + ttl + '">' + th + '<span class="vid-play" aria-hidden="true">&#9654;</span></button>' + cap + "</figure>";
     }
     if (v.youtube) {
       var m = String(v.youtube).match(/(?:youtu\.be\/|v=|embed\/|shorts\/)([A-Za-z0-9_-]{11})/);
       if (!m) return "";
-      return '<figure class="gal-item vid reveal" style="margin:0"><div class="vid-frame"><iframe src="https://www.youtube-nocookie.com/embed/' + m[1] + '" title="' + esc(v.title || "Video") + '" loading="lazy" allow="accelerometer; encrypted-media; picture-in-picture" allowfullscreen></iframe></div>' + cap + "</figure>";
+      return '<figure class="gal-item vid reveal" style="margin:0"><button type="button" class="vid-thumb" data-kind="youtube" data-src="' + m[1] + '" data-title="' + ttl + '" aria-label="Play video: ' + ttl + '"><img src="https://i.ytimg.com/vi/' + m[1] + '/hqdefault.jpg" alt="" loading="lazy"><span class="vid-play" aria-hidden="true">&#9654;</span></button>' + cap + "</figure>";
     }
     if (v.url) {
       var host = "";
       try { host = new URL(v.url).hostname.replace("www.", ""); } catch (e) { return ""; }
-      return '<figure class="gal-item vid reveal" style="margin:0"><a class="vid-link" target="_blank" rel="noopener noreferrer" href="' + esc(v.url) + '"><span class="vid-play" aria-hidden="true">&#9654;</span><span>' + esc(v.label || "Watch on " + host) + "</span></a>" + cap + "</figure>";
+      return '<figure class="gal-item vid reveal" style="margin:0"><a class="vid-thumb vid-link" target="_blank" rel="noopener noreferrer" href="' + esc(v.url) + '"><span class="vid-play" aria-hidden="true">&#9654;</span><span>' + esc(v.label || "Watch on " + host) + "</span></a>" + cap + "</figure>";
     }
     return "";
   }).join("");
@@ -89,9 +91,9 @@
   lb.setAttribute("role", "dialog");
   lb.setAttribute("aria-modal", "true");
   lb.setAttribute("aria-label", "Enlarged graphic");
-  lb.innerHTML = '<button type="button" class="lb-close" aria-label="Close enlarged graphic">&times;</button><div class="lb-scroll"><img alt=""></div><p class="lb-note">Tap the picture to zoom in or out</p>';
+  lb.innerHTML = '<button type="button" class="lb-close" aria-label="Close enlarged graphic">&times;</button><div class="lb-scroll"><img alt=""></div><div class="lb-player" hidden></div><p class="lb-note">Tap the picture to zoom in or out</p>';
   document.body.appendChild(lb);
-  var lbImg = lb.querySelector("img"), lbClose = lb.querySelector(".lb-close"), lbScroll = lb.querySelector(".lb-scroll"), lbFrom = null;
+  var lbImg = lb.querySelector("img"), lbClose = lb.querySelector(".lb-close"), lbScroll = lb.querySelector(".lb-scroll"), lbPlayer = lb.querySelector(".lb-player"), lbNote = lb.querySelector(".lb-note"), lbFrom = null;
   function openLb(btn) {
     var src = btn.querySelector("img");
     lbFrom = btn;
@@ -99,11 +101,24 @@
     lbImg.alt = src.getAttribute("alt") || "";
     lbImg.classList.remove("zoomed");
     lbScroll.scrollTop = 0; lbScroll.scrollLeft = 0;
+    lbScroll.hidden = false; lbPlayer.hidden = true; lbNote.hidden = false;
+    lb.hidden = false;
+    document.body.style.overflow = "hidden";
+    lbClose.focus();
+  }
+  function openVid(btn) {
+    var kind = btn.getAttribute("data-kind"), src = btn.getAttribute("data-src"), ttl = btn.getAttribute("data-title") || "Video";
+    lbFrom = btn;
+    lbPlayer.innerHTML = kind === "youtube"
+      ? '<div class="lb-yt"><iframe src="https://www.youtube-nocookie.com/embed/' + encodeURIComponent(src) + '?autoplay=1&rel=0" title="' + esc(ttl) + '" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>'
+      : '<video controls autoplay playsinline src="' + esc(src) + '"></video>';
+    lbScroll.hidden = true; lbNote.hidden = true; lbPlayer.hidden = false;
     lb.hidden = false;
     document.body.style.overflow = "hidden";
     lbClose.focus();
   }
   function closeLb() {
+    lbPlayer.innerHTML = ""; lbPlayer.hidden = true;
     lb.hidden = true;
     document.body.style.overflow = "";
     if (lbFrom) { lbFrom.focus(); lbFrom = null; }
@@ -112,6 +127,11 @@
     var b = e.target.closest ? e.target.closest(".zoom-btn") : null;
     if (b) openLb(b);
   });
+  $("#video-grid").addEventListener("click", function (e) {
+    var b = e.target.closest ? e.target.closest("button.vid-thumb") : null;
+    if (b) openVid(b);
+  });
+  lbPlayer.addEventListener("click", function (e) { if (e.target === lbPlayer) closeLb(); });
   lbImg.addEventListener("click", function () { lbImg.classList.toggle("zoomed"); });
   lbClose.addEventListener("click", closeLb);
   lbScroll.addEventListener("click", function (e) { if (e.target === lbScroll) closeLb(); });

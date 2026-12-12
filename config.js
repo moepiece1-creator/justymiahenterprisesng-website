@@ -93,7 +93,8 @@ window.SITE = {
   videos: [
     { title: "Building and setup - Part 1", service: "Landing Pages", youtube: "https://youtube.com/shorts/k0qKofkv05I" },
     { title: "Building and setup - Part 2", service: "Landing Pages", youtube: "https://youtube.com/shorts/dBmgaJcKQpk" },
-    { title: "Building and setup - Part 3", service: "Landing Pages", youtube: "https://youtube.com/shorts/q5a-dD72jPg" }
+    { title: "Building and setup - Part 3", service: "Landing Pages", youtube: "https://youtube.com/shorts/27At0RtbL5U" },
+    { title: "Building and setup - Part 4", service: "Landing Pages", youtube: "https://youtube.com/shorts/BCq29qJ1AnQ" }
   ],
 
   /* ---------------- TESTIMONIALS ----------------

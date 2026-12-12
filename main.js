@@ -58,6 +58,30 @@
   }).join("");
   $("#gallery-grid").innerHTML = gal;
 
+  /* videos (inside Our Work) */
+  var vids = (S.videos || []).map(function (v) {
+    var cap = '<div class="card-body"><span class="gal-label">' + esc(v.service || "") + "</span><p>" + esc(v.title || "") + "</p></div>";
+    if (v.file) {
+      return '<figure class="gal-item vid reveal" style="margin:0"><video controls playsinline preload="metadata"' + (v.poster ? ' poster="' + esc(v.poster) + '"' : "") + ' aria-label="' + esc(v.title || "Video") + '"><source src="' + esc(v.file) + '" type="video/mp4">Your browser cannot play this video.</video>' + cap + "</figure>";
+    }
+    if (v.youtube) {
+      var m = String(v.youtube).match(/(?:youtu\.be\/|v=|embed\/|shorts\/)([A-Za-z0-9_-]{11})/);
+      if (!m) return "";
+      return '<figure class="gal-item vid reveal" style="margin:0"><div class="vid-frame"><iframe src="https://www.youtube-nocookie.com/embed/' + m[1] + '" title="' + esc(v.title || "Video") + '" loading="lazy" allow="accelerometer; encrypted-media; picture-in-picture" allowfullscreen></iframe></div>' + cap + "</figure>";
+    }
+    if (v.url) {
+      var host = "";
+      try { host = new URL(v.url).hostname.replace("www.", ""); } catch (e) { return ""; }
+      return '<figure class="gal-item vid reveal" style="margin:0"><a class="vid-link" target="_blank" rel="noopener noreferrer" href="' + esc(v.url) + '"><span class="vid-play" aria-hidden="true">&#9654;</span><span>Watch on ' + esc(host) + "</span></a>" + cap + "</figure>";
+    }
+    return "";
+  }).join("");
+  if (vids) {
+    $("#video-grid").innerHTML = vids;
+    $("#video-grid").hidden = false;
+    $("#video-title").hidden = false;
+  }
+
   /* tap to enlarge (Our Work graphics) */
   var lb = document.createElement("div");
   lb.className = "lightbox";

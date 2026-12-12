@@ -83,6 +83,15 @@ window.SITE = {
     { image: "scuml-registration.jpg", service: "SCUML Processing and Registration", caption: "Is your business on the official list of Designated Non-Financial Businesses and Professions?", alt: "SCUML processing and registration graphic showing the Official Gazette list" }
   ],
 
+  /* ---------------- VIDEOS ----------------
+     Shown inside Our Work, after the graphics. Leave empty to hide.
+     Three ways (use one per item):
+       { title: "Short title", service: "Service name", file: "my-video.mp4", poster: "my-video.jpg" }   <- file in this folder (poster is optional)
+       { title: "Short title", service: "Service name", youtube: "https://youtu.be/XXXXXXXXXXX" }       <- plays on the page
+       { title: "Short title", service: "Service name", url: "https://www.facebook.com/..." }           <- opens Facebook, Instagram or TikTok
+     Keep files short (under 25 MB) so GitHub on a phone accepts them. */
+  videos: [],
+
   /* ---------------- TESTIMONIALS ----------------
      Only add real, approved testimonials. While the list is empty,
      clearly labelled placeholders are shown.                           */

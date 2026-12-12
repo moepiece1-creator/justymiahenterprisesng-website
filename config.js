@@ -92,10 +92,7 @@ window.SITE = {
      Keep files short (under 25 MB) so GitHub on a phone accepts them. */
   videos: [
     { title: "Building and setup - Part 1", service: "Landing Pages", youtube: "https://youtube.com/shorts/k0qKofkv05I" },
-    { title: "Building and setup - Part 2", service: "Landing Pages", youtube: "https://youtube.com/shorts/dBmgaJcKQpk" },
-    { title: "Building and setup - Part 3", service: "Landing Pages", label: "Watch video", url: "https://linksharing.samsungcloud.com/spC2j7S19y4m" },
-    { title: "Building and setup - Part 4", service: "Landing Pages", label: "Watch video", url: "https://linksharing.samsungcloud.com/rNNrga5jzkxs" },
-    { title: "Building and setup - Part 5", service: "Landing Pages", label: "Watch video", url: "https://linksharing.samsungcloud.com/9XmD25u4J4BH" }
+    { title: "Building and setup - Part 2", service: "Landing Pages", youtube: "https://youtube.com/shorts/dBmgaJcKQpk" }
   ],
 
   /* ---------------- TESTIMONIALS ----------------

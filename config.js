@@ -88,9 +88,13 @@ window.SITE = {
      Three ways (use one per item):
        { title: "Short title", service: "Service name", file: "my-video.mp4", poster: "my-video.jpg" }   <- file in this folder (poster is optional)
        { title: "Short title", service: "Service name", youtube: "https://youtu.be/XXXXXXXXXXX" }       <- plays on the page
-       { title: "Short title", service: "Service name", url: "https://www.facebook.com/..." }           <- opens Facebook, Instagram or TikTok
+       { title: "Short title", service: "Service name", url: "https://www.facebook.com/..." }           <- opens Facebook, Instagram or TikTok (add label: "Watch video" to change the button text)
      Keep files short (under 25 MB) so GitHub on a phone accepts them. */
-  videos: [],
+  videos: [
+    { title: "Video 1", label: "Watch video", url: "https://linksharing.samsungcloud.com/spC2j7S19y4m" },
+    { title: "Video 2", label: "Watch video", url: "https://linksharing.samsungcloud.com/rNNrga5jzkxs" },
+    { title: "Video 3", label: "Watch video", url: "https://linksharing.samsungcloud.com/9XmD25u4J4BH" }
+  ],
 
   /* ---------------- TESTIMONIALS ----------------
      Only add real, approved testimonials. While the list is empty,

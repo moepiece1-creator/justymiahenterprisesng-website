@@ -69,7 +69,7 @@
     if (v.youtube) {
       var m = String(v.youtube).match(/(?:youtu\.be\/|v=|embed\/|shorts\/)([A-Za-z0-9_-]{11})/);
       if (!m) return "";
-      return '<figure class="gal-item vid reveal" style="margin:0"><button type="button" class="vid-thumb" data-kind="youtube" data-src="' + m[1] + '" data-title="' + ttl + '" aria-label="Play video: ' + ttl + '"><img src="https://i.ytimg.com/vi/' + m[1] + '/hqdefault.jpg" alt="" loading="lazy"><span class="vid-play" aria-hidden="true">&#9654;</span></button>' + cap + "</figure>";
+      return '<figure class="gal-item vid reveal" style="margin:0"><button type="button" class="vid-thumb" data-kind="youtube" data-src="' + m[1] + '"' + (/\/shorts\//.test(String(v.youtube)) ? ' data-shape="portrait"' : "") + ' data-title="' + ttl + '" aria-label="Play video: ' + ttl + '"><img src="https://i.ytimg.com/vi/' + m[1] + '/hqdefault.jpg" alt="" loading="lazy"><span class="vid-play" aria-hidden="true">&#9654;</span></button>' + cap + "</figure>";
     }
     if (v.url) {
       var host = "";
@@ -110,7 +110,7 @@
     var kind = btn.getAttribute("data-kind"), src = btn.getAttribute("data-src"), ttl = btn.getAttribute("data-title") || "Video";
     lbFrom = btn;
     lbPlayer.innerHTML = kind === "youtube"
-      ? '<div class="lb-yt"><iframe src="https://www.youtube-nocookie.com/embed/' + encodeURIComponent(src) + '?autoplay=1&rel=0" title="' + esc(ttl) + '" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>'
+      ? '<div class="lb-yt' + (btn.getAttribute("data-shape") === "portrait" ? " portrait" : "") + '"><iframe src="https://www.youtube-nocookie.com/embed/' + encodeURIComponent(src) + '?autoplay=1&rel=0" title="' + esc(ttl) + '" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>'
       : '<video controls autoplay playsinline src="' + esc(src) + '"></video>';
     lbScroll.hidden = true; lbNote.hidden = true; lbPlayer.hidden = false;
     lb.hidden = false;

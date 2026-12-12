@@ -91,6 +91,7 @@ window.SITE = {
        { title: "Short title", service: "Service name", url: "https://www.facebook.com/..." }           <- opens Facebook, Instagram or TikTok (add label: "Watch video" to change the button text)
      Keep files short (under 25 MB) so GitHub on a phone accepts them. */
   videos: [
+    { title: "Justymiah Enterprises video", youtube: "https://youtube.com/shorts/k0qKofkv05I" },
     { title: "Video 1", label: "Watch video", url: "https://linksharing.samsungcloud.com/spC2j7S19y4m" },
     { title: "Video 2", label: "Watch video", url: "https://linksharing.samsungcloud.com/rNNrga5jzkxs" },
     { title: "Video 3", label: "Watch video", url: "https://linksharing.samsungcloud.com/9XmD25u4J4BH" }

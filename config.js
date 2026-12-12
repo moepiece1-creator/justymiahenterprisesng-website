@@ -93,7 +93,7 @@ window.SITE = {
   videos: [
     { title: "Building and setup - Part 1", service: "Landing Pages", youtube: "https://youtube.com/shorts/k0qKofkv05I" },
     { title: "Building and setup - Part 2", service: "Landing Pages", youtube: "https://youtube.com/shorts/dBmgaJcKQpk" },
-    { title: "Pinterest pin", service: "Landing Pages", label: "View on Pinterest", url: "https://pin.it/5noNTc6Uy" }
+    { title: "Building and setup - Part 3", service: "Landing Pages", youtube: "https://youtube.com/shorts/q5a-dD72jPg" }
   ],
 
   /* ---------------- TESTIMONIALS ----------------

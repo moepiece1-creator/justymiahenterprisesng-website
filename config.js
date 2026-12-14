@@ -108,6 +108,17 @@ window.SITE = {
   /* ---------------- TESTIMONIALS ----------------
      Only add real, approved testimonials. While the list is empty,
      clearly labelled placeholders are shown.                           */
+  /* ---------------- THANK-YOU POSTS ----------------
+     The company's own real thank-you posts to clients, shown in the
+     "What our clients say" section. Each: { image, label, alt }      */
+  thanks: [
+    { image: "thanks-collage1.jpg", label: "Company incorporation", alt: "Justymiah thank-you post of 10 July 2019 beside the client's registration certificate" },
+    { image: "thanks-collage2.jpg", label: "Business name registration", alt: "Justymiah thank-you post of 17 May 2019 beside the client's registration certificate" },
+    { image: "thanks-lucence.jpg", label: "Company incorporation", alt: "Thank you for allowing us serve you: Lucence Beauty Limited" },
+    { image: "thanks-tbaj.jpg", label: "Company incorporation", alt: "Thank you for allowing us serve you: TBAJ Express Limited" },
+    { image: "thanks-motoka.jpg", label: "Company incorporation", alt: "Thank you for allowing us serve you: Motoka Hub Limited" }
+  ],
+
   testimonials: [
     // COPY THIS LINE, remove the leading // and fill it in. Add a comma between entries.
     // { name: "Client or business name", quote: "Their actual words.", service: "Limited Company Registration", photo: "client.jpg" }
@@ -118,7 +129,7 @@ window.SITE = {
      under the testimonials. Leave "" to hide the button.
      Replies go to your Google Form, you read them and only add the
      approved ones to the testimonials list above.                    */
-  reviewForm: "",
+  reviewForm: "https://docs.google.com/forms/d/e/1FAIpQLScIPSdpSXDzdKXEEbI57OxMt56QfanImHzaCwmgtpgMMgZJ0w/viewform?usp=header",
 
 
   /* ---------------- FAQ ---------------- */

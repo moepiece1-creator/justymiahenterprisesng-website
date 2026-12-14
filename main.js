@@ -155,10 +155,23 @@
     if (e.key === "Tab") { e.preventDefault(); lbClose.focus(); }
   });
 
+  /* thank-you posts (company's own real posts, tap to enlarge) */
+  var th = S.thanks || [];
+  if (th.length) {
+    $("#thanks-grid").innerHTML = th.map(function (g) {
+      return '<figure class="gal-item reveal" style="margin:0"><div class="card-img has-img"><button type="button" class="zoom-btn" aria-label="Enlarge thank-you post"><img src="' + esc(g.image) + '" alt="' + esc(g.alt || g.label) + '" loading="lazy"><span class="zoom-hint" aria-hidden="true">Tap to enlarge</span></button></div>' + (g.label ? '<div class="card-body"><span class="gal-label">' + esc(g.label) + "</span></div>" : "") + "</figure>";
+    }).join("");
+    $("#thanks-grid").hidden = false; $("#thanks-title").hidden = false;
+    $("#thanks-grid").addEventListener("click", function (e) {
+      var b = e.target.closest(".zoom-btn");
+      if (b) openLb(b);
+    });
+  }
+
   /* testimonials */
   $("#testimonials-grid").innerHTML = S.testimonials.length ? S.testimonials.map(function (t) {
     return '<article class="testi reveal">' + (t.photo ? '<img class="avatar" src="' + esc(t.photo) + '" alt="' + esc(t.name) + '" loading="lazy">' : "") + "<blockquote>“" + esc(t.quote) + '”</blockquote><span class="who">' + esc(t.name) + "</span><small>" + esc(t.service) + "</small></article>";
-  }).join("") : [1, 2, 3].map(function () {
+  }).join("") : th.length ? "" : [1, 2, 3].map(function () {
     return '<article class="testi placeholder reveal" style="border-style:dashed"><span class="badge">Placeholder – awaiting real testimonial</span><blockquote>Approved client testimonial will appear here.</blockquote><span class="who">Client / business name</span><small>Service received</small></article>';
   }).join("");
 

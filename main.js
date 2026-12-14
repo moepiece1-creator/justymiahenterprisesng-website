@@ -132,6 +132,20 @@
     if (b) openVid(b);
   });
   lbPlayer.addEventListener("click", function (e) { if (e.target === lbPlayer) closeLb(); });
+  /* review form (Google Form shown in a pop-up) */
+  var rf = S.reviewForm ? String(S.reviewForm) : "";
+  if (rf) { $("#review-cta").hidden = false; }
+  $("#review-open").addEventListener("click", function () {
+    if (!rf) return;
+    if (!/docs\.google\.com\/forms/.test(rf)) { window.open(rf, "_blank", "noopener"); return; }
+    var src = /embedded=true/.test(rf) ? rf : rf + (rf.indexOf("?") > -1 ? "&" : "?") + "embedded=true";
+    lbFrom = this;
+    lbPlayer.innerHTML = '<div class="lb-form"><iframe src="' + esc(src) + '" title="Write a review" loading="lazy"></iframe><a class="lb-form-link" target="_blank" rel="noopener" href="' + esc(rf) + '">Form not showing? Open it in a new tab</a></div>';
+    lbScroll.hidden = true; lbNote.hidden = true; lbPlayer.hidden = false;
+    lb.hidden = false;
+    document.body.style.overflow = "hidden";
+    lbClose.focus();
+  });
   lbImg.addEventListener("click", function () { lbImg.classList.toggle("zoomed"); });
   lbClose.addEventListener("click", closeLb);
   lbScroll.addEventListener("click", function (e) { if (e.target === lbScroll) closeLb(); });

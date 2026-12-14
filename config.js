@@ -31,6 +31,12 @@ window.SITE = {
       fallbackUrl: "https://www.facebook.com/search/top?q=Justymiah%20Enterprises"
     },
     {
+      name: "LinkedIn",
+      icon: "linkedin",
+      handle: "Justymiah Enterprises",
+      url: "https://www.linkedin.com/company/justymiahenterprisesng/"
+    },
+    {
       name: "WhatsApp",
       icon: "whatsapp",
       handle: "+234 916 184 2114",
@@ -80,7 +86,9 @@ window.SITE = {
     { image: "cac-section.png", service: "Business Name Registration", caption: "CAC registration handled for you.", alt: "Justymiah CAC registration graphic" },
     { image: "limited-company-v2.jpg", service: "Limited Company Registration", caption: "Make your business official.", alt: "Justymiah limited company registration graphic" },
     { image: "annual-returns.jpg", service: "Annual Returns Filing", caption: "File your annual returns with CAC. Pay after service.", alt: "File your annual returns with CAC graphic" },
-    { image: "scuml-registration.jpg", service: "SCUML Processing and Registration", caption: "Is your business on the official list of Designated Non-Financial Businesses and Professions?", alt: "SCUML processing and registration graphic showing the Official Gazette list" }
+    { image: "scuml-registration.jpg", service: "SCUML Processing and Registration", caption: "Is your business on the official list of Designated Non-Financial Businesses and Professions?", alt: "SCUML processing and registration graphic showing the Official Gazette list" },
+    { image: "landing-pages.jpg", service: "Landing Pages", caption: "Your business, one clear page.", alt: "Landing pages graphic showing a sample phone layout" },
+    { image: "trademark-registration.jpg", service: "Trademark", caption: "Get your trademark done within 2 - 5 days. Fee: N55,000.", alt: "Trademark registration graphic: done within 2 to 5 days, you receive an acknowledgement letter and an acceptance letter" }
   ],
 
   /* ---------------- VIDEOS ----------------
@@ -104,6 +112,14 @@ window.SITE = {
     // COPY THIS LINE, remove the leading // and fill it in. Add a comma between entries.
     // { name: "Client or business name", quote: "Their actual words.", service: "Limited Company Registration", photo: "client.jpg" }
   ],
+
+  /* ---------------- REVIEW FORM ----------------
+     Paste your Google Form link here to show a "Write a review" button
+     under the testimonials. Leave "" to hide the button.
+     Replies go to your Google Form, you read them and only add the
+     approved ones to the testimonials list above.                    */
+  reviewForm: "",
+
 
   /* ---------------- FAQ ---------------- */
   faqs: [

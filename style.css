@@ -202,3 +202,11 @@ svg.i{width:22px;height:22px;fill:currentColor}
 .top-banner .tb-back{position:absolute;left:-6%;top:-30%;width:112%;height:160%;object-fit:cover;filter:blur(14px) brightness(1.1) saturate(1.35)}
 .top-banner .tb-front{position:relative;display:block;height:100%;width:auto;max-width:100%;margin:0 auto;object-fit:contain;-webkit-mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent);mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent)}
 @media (min-width:760px){.top-banner{height:300px}}
+
+/* review form */
+.review-cta{margin:34px 0 6px}
+.review-cta[hidden]{display:none}
+.review-lead{font-size:1.1rem;font-weight:600;color:var(--wine);margin:0 0 4px}
+.lb-form{display:flex;flex-direction:column;width:100%;max-width:640px;height:calc(100vh - 100px);max-height:780px;background:#fff;border-radius:10px;overflow:hidden}
+.lb-form iframe{flex:1;min-height:0;width:100%;border:0}
+.lb-form-link{display:block;padding:10px;text-align:center;font-size:.85rem;color:var(--wine);background:#fff;border-top:1px solid #e5e5e5}

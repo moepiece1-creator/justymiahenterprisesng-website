@@ -99,10 +99,9 @@ window.SITE = {
        { title: "Short title", service: "Service name", url: "https://www.facebook.com/..." }           <- opens Facebook, Instagram or TikTok (add label: "Watch video" to change the button text)
      Keep files short (under 25 MB) so GitHub on a phone accepts them. */
   videos: [
-    { title: "Building and setup - Part 1", service: "Landing Pages", youtube: "https://youtube.com/shorts/k0qKofkv05I" },
-    { title: "Building and setup - Part 2", service: "Landing Pages", youtube: "https://youtube.com/shorts/dBmgaJcKQpk" },
-    { title: "Building and setup - Part 3", service: "Landing Pages", youtube: "https://youtube.com/shorts/27At0RtbL5U" },
-    { title: "Building and setup - Part 4", service: "Landing Pages", youtube: "https://youtube.com/shorts/BCq29qJ1AnQ" }
+    { title: "Building and setup - Full video", service: "Landing Pages", url: "https://x.com/Amoreladeh1/status/2132848612832891125", label: "Watch on X" },
+    { title: "Building and setup - Part 1", service: "Landing Pages", youtube: "https://youtube.com/shorts/27At0RtbL5U" },
+    { title: "Building and setup - Part 2", service: "Landing Pages", youtube: "https://youtube.com/shorts/BCq29qJ1AnQ" }
   ],
 
   /* ---------------- TESTIMONIALS ----------------

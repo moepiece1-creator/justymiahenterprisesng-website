@@ -26,6 +26,8 @@
   document.querySelectorAll("[data-phone]").forEach(function (a) { a.href = "tel:" + S.phoneLink; a.textContent = S.phoneDisplay; });
   var ig = S.socials.filter(function (s) { return s.icon === "instagram"; })[0];
   document.querySelectorAll("[data-ig]").forEach(function (a) { if (ig) { a.href = ig.url; a.textContent = ig.handle; a.target = "_blank"; a.rel = "noopener noreferrer"; } });
+  var li = S.socials.filter(function (s) { return s.icon === "linkedin"; })[0];
+  document.querySelectorAll("[data-li]").forEach(function (a) { if (li) { a.href = li.url; a.textContent = li.handle; a.target = "_blank"; a.rel = "noopener noreferrer"; } else { a.parentNode.hidden = true; } });
   $("#year").textContent = new Date().getFullYear();
 
   /* socials */

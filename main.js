@@ -43,7 +43,7 @@
 
   /* services (text list only - pictures belong in Our Work) */
   $("#services-grid").innerHTML = S.services.map(function (s) {
-    var msg = "Hello Justymiah Enterprises, I am interested in your " + s.title + " service. Please provide more information.";
+    var msg = "Hello Justymiah Enterprises, I am interested in your " + s.title + " service. Please provide me more information and send me the price and the documents needed.";
     return '<article class="card reveal"><div class="card-body"><h3>' + esc(s.title) + "</h3><p>" + esc(s.desc) + '</p><a class="btn btn-wa" target="_blank" rel="noopener" href="' + wa(msg) + '">Enquire on WhatsApp</a></div></article>';
   }).join("");
   $("#footer-services").innerHTML = S.services.map(function (s) { return "<li>" + esc(s.title) + "</li>"; }).join("");

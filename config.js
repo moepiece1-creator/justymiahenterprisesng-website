@@ -88,6 +88,7 @@ window.SITE = {
     { image: "annual-returns.jpg", service: "Annual Returns Filing", caption: "File your annual returns with CAC. Pay after service.", alt: "File your annual returns with CAC graphic" },
     { image: "scuml-registration.jpg", service: "SCUML Processing and Registration", caption: "Is your business on the official list of Designated Non-Financial Businesses and Professions?", alt: "SCUML processing and registration graphic showing the Official Gazette list" },
     { image: "landing-pages.jpg", service: "Landing Pages", caption: "Your business, one clear page.", alt: "Landing pages graphic showing a sample phone layout" },
+    { image: "ngo-registration.jpg", service: "NGO Registration", caption: "Register your NGO. Fee: N150,000.", alt: "NGO registration graphic: you receive a certificate of incorporation and a certified copy of your constitution" },
     { image: "trademark-registration.jpg", service: "Trademark", caption: "Get your trademark done within 2 - 5 days. Fee: N55,000.", alt: "Trademark registration graphic: done within 2 to 5 days, you receive an acknowledgement letter and an acceptance letter" }
   ],
 
